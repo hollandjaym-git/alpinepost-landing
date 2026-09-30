@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" href="/assets/favicon-32.png?v=2" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2" />
+  <meta name="theme-color" content="#0E1F19" />
+  <title>Contact — Alpine Post</title>
+  <meta name="description" content="Contact Alpine Post for support or data requests." />
+  <link rel="canonical" href="https://alpinepost.app/contact" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream:      #F4F0E6;
+      --cream-2:    #ECE7D8;
+      --ink:        #2B3826;
+      --ink-deep:   #1B2616;
+      --green-cta:  #33432B;
+      --olive:      #8A9A5B;
+      --olive-dark: #6E7E42;
+      --tile:       #22301C;
+      --muted:      #5B6152;
+      --line:       rgba(43, 56, 38, 0.14);
+      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --sans:  'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .eyebrow {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--olive-dark);
+    }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); margin: 0; }
+
+    /* ---------- Nav ---------- */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(244, 240, 230, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand .mark { width: 52px; height: auto; color: var(--ink); flex: none; }
+    .brand .name { font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1; color: var(--ink); }
+    .brand .tag { display: block; font-family: var(--sans); font-weight: 700; font-size: 8.5px; letter-spacing: 0.2em; color: var(--olive-dark); margin-top: 3px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a { font-weight: 600; font-size: 15px; color: var(--ink); opacity: 0.85; transition: opacity .15s; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a.btn { opacity: 1; }
+    .nav-links a.btn-primary { color: var(--cream); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--sans); font-weight: 700; font-size: 15px;
+      padding: 11px 22px; border-radius: 8px; cursor: pointer; border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform .12s ease, background .15s ease, color .15s ease;
+    }
+    .btn-primary { background: var(--ink); color: var(--cream); }
+    .btn-primary:hover { background: var(--ink-deep); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--olive); color: var(--olive-dark); }
+    .btn-sage { background: var(--olive); color: #fff; }
+    .btn-sage:hover { background: var(--olive-dark); transform: translateY(-1px); }
+    .nav-toggle { display: none; background: none; border: 0; color: var(--ink); cursor: pointer; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 820px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      background-image:
+        linear-gradient(180deg, rgba(244,240,230,0.10) 0%, rgba(244,240,230,0.35) 78%, var(--cream) 100%),
+        linear-gradient(120deg, #ccd3d8 0%, #e7dcc7 55%, #f3d9b0 100%);
+      background-size: cover; background-position: center 62%;
+    }
+    .hero::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 36px;
+      background: linear-gradient(180deg, rgba(244,240,230,0) 0%, var(--cream) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; padding: 84px 24px 66px; max-width: 760px; }
+    .hero .peaks { width: 88px; height: auto; margin: 0 auto 6px; color: var(--ink); opacity: 0.9; }
+    .hero h1 { font-size: clamp(52px, 9vw, 104px); font-weight: 700; letter-spacing: -0.01em; line-height: 0.98; color: var(--ink); }
+    .divider { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 22px auto 14px; max-width: 420px; }
+    .divider .rule { height: 1px; background: var(--ink); opacity: 0.4; flex: 1; }
+    .divider .compass { width: 26px; height: 26px; color: var(--ink); flex: none; }
+    .hero .eyebrow { font-size: 14px; letter-spacing: 0.3em; color: var(--ink); opacity: 0.85; }
+    .hero p.lede { font-family: var(--serif); font-weight: 500; font-size: clamp(18px, 2.4vw, 23px); line-height: 1.5; color: var(--ink); margin: 30px auto 0; max-width: 500px; }
+
+    /* ---------- Section shells ---------- */
+    section { position: relative; }
+    .section-pad { padding: 84px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+    .section-head .eyebrow-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 18px; }
+    .section-head .eyebrow-row .rule { height: 1px; width: 46px; background: var(--olive); opacity: 0.6; }
+    .section-head h2 { font-size: clamp(30px, 4.4vw, 42px); }
+    .section-head p { color: var(--muted); font-size: 17px; margin: 16px auto 0; max-width: 620px; }
+
+    /* ---------- Apps grid ---------- */
+    .apps { background: var(--cream); }
+    .apps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .app-card { text-align: center; padding: 8px 10px; }
+    .app-tile {
+      width: 84px; height: 84px; margin: 0 auto 20px;
+      background: #13241A; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px -12px rgba(27, 38, 22, 0.55);
+    }
+    .app-tile svg { width: 46px; height: 46px; }
+    .app-icon {
+      width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 20px;
+      /* zoom past the white margin baked into the source jpgs, clip to the rounded tile */
+      background-position: center; background-repeat: no-repeat; background-size: 118%;
+      box-shadow: 0 10px 24px -12px rgba(27, 38, 22, 0.55);
+    }
+    .app-card h3 { font-size: 20px; margin-bottom: 10px; }
+    .app-card p { color: var(--muted); font-size: 14.5px; line-height: 1.55; margin: 0 0 16px; }
+    .app-link { font-weight: 700; font-size: 14px; color: var(--olive-dark); display: inline-flex; align-items: center; gap: 6px; transition: gap .15s ease; }
+    .app-link:hover { gap: 11px; }
+
+    /* ---------- Different Kind of Progress ---------- */
+    .progress { background: var(--cream-2); }
+    .progress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .progress h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 22px; }
+    .progress > .wrap > .progress-grid > .col-text > p.body { color: var(--muted); font-size: 16.5px; max-width: 460px; }
+    .features { margin-top: 34px; display: flex; flex-direction: column; }
+    .feature { display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); align-items: flex-start; }
+    .feature:last-child { border-bottom: 1px solid var(--line); }
+    .feature .fic { width: 40px; height: 40px; flex: none; color: var(--olive-dark); }
+    .feature h3 { font-size: 17.5px; margin-bottom: 4px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+
+    .quote-card {
+      position: relative; border-radius: 18px; overflow: hidden; min-height: 480px;
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 48px;
+      background-image:
+        linear-gradient(180deg, rgba(27,38,22,0.28) 0%, rgba(27,38,22,0.42) 100%),
+        linear-gradient(135deg, #7f93a1 0%, #d9c9a6 60%, #f0d3a0 100%);
+      background-size: cover; background-position: center;
+      box-shadow: 0 26px 50px -24px rgba(27, 38, 22, 0.6);
+    }
+    .quote-card blockquote {
+      position: relative; z-index: 2; margin: 0; color: #fff;
+      font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 3vw, 30px); line-height: 1.4;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+    }
+    .quote-card .compass-sm { width: 26px; height: 26px; color: #fff; margin: 22px auto 0; opacity: 0.9; }
+    .quote-card .qrule { width: 120px; height: 1px; background: rgba(255,255,255,0.5); margin: 22px auto 0; }
+
+    /* ---------- CTA band ---------- */
+    .cta {
+      background: var(--green-cta); color: var(--cream);
+      position: relative; overflow: hidden;
+    }
+    .cta .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 56px 24px; position: relative; z-index: 2; }
+    .cta h2 { color: var(--cream); font-size: clamp(26px, 3.6vw, 36px); margin-bottom: 8px; }
+    .cta p { margin: 0; color: rgba(244, 240, 230, 0.82); font-size: 16.5px; max-width: 440px; }
+    .cta .peaks-bg { position: absolute; right: -20px; bottom: -30px; width: 340px; color: rgba(244,240,230,0.06); z-index: 1; }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--ink-deep); color: rgba(244, 240, 230, 0.72); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 40px; padding: 64px 24px 30px; }
+    .footer-brand .name { font-family: var(--serif); font-weight: 700; font-size: 22px; color: var(--cream); }
+    .footer-brand .tag { font-weight: 700; font-size: 8.5px; letter-spacing: 0.2em; color: var(--olive); margin-top: 4px; }
+    .footer-brand .mark { width: 48px; height: auto; color: var(--cream); }
+    .footer-brand .brand { margin-bottom: 4px; }
+    footer h4 { font-family: var(--sans); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); margin: 0 0 16px; }
+    footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    footer ul a { font-size: 14.5px; opacity: 0.85; }
+    footer ul a:hover { opacity: 1; color: var(--olive); }
+    .footer-connect p { font-size: 14px; margin: 0 0 16px; }
+    .socials { display: flex; gap: 12px; }
+    .socials a { width: 36px; height: 36px; border: 1px solid rgba(244,240,230,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--olive); transition: border-color .15s, color .15s; }
+    .socials a:hover { border-color: var(--olive); color: var(--cream); }
+    .socials svg { width: 16px; height: 16px; }
+    .footer-bottom { border-top: 1px solid rgba(244,240,230,0.12); text-align: center; font-size: 13px; padding: 22px 24px; color: rgba(244,240,230,0.55); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .apps-grid { grid-template-columns: repeat(2, 1fr); gap: 34px 22px; }
+      .progress-grid { grid-template-columns: 1fr; gap: 40px; }
+      .quote-card { min-height: 380px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .cta .wrap { flex-direction: column; text-align: center; align-items: center; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 20px; background: var(--cream); padding: 24px; border-bottom: 1px solid var(--line); }
+      .nav-toggle { display: inline-flex; }
+      .apps-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero { min-height: 560px; }
+    }
+  
+    .doc { padding: 56px 0 80px; }
+    .doc .wrap { max-width: 780px; }
+    .doc h1 { font-size: 40px; margin: 6px 0 8px; }
+    .doc .updated { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+    .doc h2 { font-size: 22px; margin: 34px 0 8px; }
+    .doc p, .doc li { font-size: 16.5px; }
+    .doc ul { padding-left: 22px; }
+    .doc a { color: var(--olive-dark); text-decoration: underline; }
+    .doc a:hover { color: var(--ink); }
+    .doc .note { background: var(--cream-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="Alpine Post home">
+        <svg class="mark" viewBox="110 295 1030 630" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill-rule="evenodd" clip-rule="evenodd">
+            <path fill="#6F8538" d="M 222,538 L 173,612 L 176,617 L 187,616 L 213,599 L 210,619 L 198,641 L 162,680 L 161,686 L 169,689 L 185,685 L 212,668 L 214,677 L 192,711 L 150,754 L 153,758 L 172,756 L 212,738 L 183,785 L 138,822 L 142,831 L 165,829 L 213,808 L 214,889 L 141,890 L 133,895 L 133,905 L 144,910 L 313,909 L 317,898 L 312,891 L 236,890 L 237,807 L 258,820 L 285,829 L 307,831 L 312,824 L 262,779 L 237,738 L 278,756 L 299,755 L 299,750 L 255,707 L 236,678 L 237,667 L 262,684 L 280,689 L 288,686 L 288,681 L 248,635 L 236,611 L 236,600 L 265,617 L 273,617 L 276,611 L 230,541 Z"/>
+            <path fill="currentColor" d="M 814,629 L 806,634 L 740,716 L 688,647 L 676,647 L 638,687 L 602,635 L 591,632 L 475,807 L 394,885 L 379,908 L 407,907 L 493,824 L 595,670 L 633,722 L 643,721 L 681,679 L 758,791 L 763,794 L 775,792 L 779,785 L 778,777 L 754,739 L 825,648 Z"/>
+            <path fill="currentColor" d="M 358,635 L 363,650 L 379,646 L 444,543 L 484,599 L 393,753 L 420,756 L 665,352 L 996,908 L 1022,904 L 865,636 L 934,629 L 980,610 L 1078,754 L 1108,756 L 927,489 L 915,493 L 840,595 L 667,312 L 658,315 L 501,574 L 452,508 L 441,504 Z M 966,588 L 966,590 L 965,591 L 953,597 L 951,599 L 945,602 L 943,602 L 940,604 L 935,604 L 934,605 L 921,605 L 920,606 L 912,606 L 911,607 L 903,607 L 902,608 L 895,608 L 894,609 L 888,609 L 887,610 L 882,610 L 881,611 L 864,611 L 863,610 L 865,608 L 867,604 L 870,601 L 870,600 L 872,598 L 874,594 L 877,591 L 877,590 L 879,588 L 879,587 L 881,585 L 881,584 L 883,582 L 883,581 L 885,579 L 887,575 L 890,572 L 890,571 L 892,569 L 894,565 L 897,562 L 899,558 L 902,555 L 904,551 L 907,548 L 909,544 L 912,541 L 912,540 L 915,537 L 915,536 L 918,533 L 918,532 L 921,529 L 922,527 L 923,527 L 929,534 L 929,535 L 931,537 L 931,538 L 933,540 L 935,544 L 938,547 L 938,548 L 940,550 L 940,551 L 942,553 L 942,554 L 944,556 L 946,560 L 949,563 L 949,564 L 951,566 L 951,567 L 953,569 L 953,570 L 955,572 L 957,576 L 960,579 L 960,580 L 963,583 L 964,586 Z"/>
+          </g>
+        </svg>
+        <span>
+          <span class="name">Alpine Post</span>
+          <span class="tag">PEACE THROUGH MOVEMENT</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navlinks">
+        <a href="/#apps">Apps</a>
+        <a href="/#about">About</a>
+        <a href="/#about">Philosophy</a>
+        <a href="/contact">Contact</a>
+        <a href="/#apps" class="btn btn-primary">Get Started</a>
+      </nav>
+      <button class="nav-toggle" id="navtoggle" aria-label="Toggle menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="wrap">
+      <div class="eyebrow">Get in touch</div>
+      <h1>Contact</h1>
+      <p>Questions, support requests, or requests to access or delete your data? Email us and we will get back to you.</p>
+      <p><strong>Email:</strong> <a href="mailto:hello@alpinepost.app">hello@alpinepost.app</a></p>
+      <p>Please include the email address on your account and the app you are writing about, so we can find it quickly. For brokerage-connection issues in OptionsDesk, mention which brokerage you were connecting.</p>
+      <p class="note">See also our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.</p>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg class="mark" viewBox="110 295 1030 630" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g fill-rule="evenodd" clip-rule="evenodd">
+              <path fill="#6F8538" d="M 222,538 L 173,612 L 176,617 L 187,616 L 213,599 L 210,619 L 198,641 L 162,680 L 161,686 L 169,689 L 185,685 L 212,668 L 214,677 L 192,711 L 150,754 L 153,758 L 172,756 L 212,738 L 183,785 L 138,822 L 142,831 L 165,829 L 213,808 L 214,889 L 141,890 L 133,895 L 133,905 L 144,910 L 313,909 L 317,898 L 312,891 L 236,890 L 237,807 L 258,820 L 285,829 L 307,831 L 312,824 L 262,779 L 237,738 L 278,756 L 299,755 L 299,750 L 255,707 L 236,678 L 237,667 L 262,684 L 280,689 L 288,686 L 288,681 L 248,635 L 236,611 L 236,600 L 265,617 L 273,617 L 276,611 L 230,541 Z"/>
+              <path fill="currentColor" d="M 814,629 L 806,634 L 740,716 L 688,647 L 676,647 L 638,687 L 602,635 L 591,632 L 475,807 L 394,885 L 379,908 L 407,907 L 493,824 L 595,670 L 633,722 L 643,721 L 681,679 L 758,791 L 763,794 L 775,792 L 779,785 L 778,777 L 754,739 L 825,648 Z"/>
+              <path fill="currentColor" d="M 358,635 L 363,650 L 379,646 L 444,543 L 484,599 L 393,753 L 420,756 L 665,352 L 996,908 L 1022,904 L 865,636 L 934,629 L 980,610 L 1078,754 L 1108,756 L 927,489 L 915,493 L 840,595 L 667,312 L 658,315 L 501,574 L 452,508 L 441,504 Z M 966,588 L 966,590 L 965,591 L 953,597 L 951,599 L 945,602 L 943,602 L 940,604 L 935,604 L 934,605 L 921,605 L 920,606 L 912,606 L 911,607 L 903,607 L 902,608 L 895,608 L 894,609 L 888,609 L 887,610 L 882,610 L 881,611 L 864,611 L 863,610 L 865,608 L 867,604 L 870,601 L 870,600 L 872,598 L 874,594 L 877,591 L 877,590 L 879,588 L 879,587 L 881,585 L 881,584 L 883,582 L 883,581 L 885,579 L 887,575 L 890,572 L 890,571 L 892,569 L 894,565 L 897,562 L 899,558 L 902,555 L 904,551 L 907,548 L 909,544 L 912,541 L 912,540 L 915,537 L 915,536 L 918,533 L 918,532 L 921,529 L 922,527 L 923,527 L 929,534 L 929,535 L 931,537 L 931,538 L 933,540 L 935,544 L 938,547 L 938,548 L 940,550 L 940,551 L 942,553 L 942,554 L 944,556 L 946,560 L 949,563 L 949,564 L 951,566 L 951,567 L 953,569 L 953,570 L 955,572 L 957,576 L 960,579 L 960,580 L 963,583 L 964,586 Z"/>
+            </g>
+          </svg>
+          <span>
+            <span class="name">Alpine Post</span>
+            <span class="tag" style="display:block;">PEACE THROUGH MOVEMENT</span>
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/#apps">Apps</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#about">Philosophy</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-connect">
+        <h4>Connect</h4>
+        <p>Stay in the loop for updates and new app launches.</p>
+        <div class="socials">
+          <a href="mailto:hello@alpinepost.app" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-7 8 8.2 10h-6.4l-5-6.2L7 21H4l7.5-8.6L3.5 3h6.6l4.5 5.9zM16.4 19.2h1.7L8 4.7H6.2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2025</span> Alpine Post. All rights reserved.</div>
+  </footer>
+
+  <script src="/assets/main.js"></script>
+</body>
+</html>
